@@ -6,9 +6,9 @@ replicaCount: 1
 
 image:
   repository: lscr.io/linuxserver/unifi-network-application
-  tag: "10.6.109-ls154"
+  tag: "10.6.109-ls156"
   # Change the tag and digest together when upgrading the application.
-  digest: sha256:f782b39e005d4c104b2cfa3185594ce93b3c9bd4b0622cc6559d417844d2d037
+  digest: sha256:31d2bc6f7df15fd737d7995e3907bf24e106e8b55deae22ad7bdea183c9b2e8b
   pullPolicy: IfNotPresent
 imagePullSecrets: []
 

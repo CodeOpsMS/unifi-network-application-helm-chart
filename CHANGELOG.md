@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.6 — 2026-11-29 (unreleased)
 
+- Update the LinuxServer image from `10.6.109-ls154` to `10.6.109-ls156` and pin its verified AMD64/ARM64 index digest. UniFi remains at 10.6.109.
+- Include OpenJDK 25, glibc and APT fixes documented in [USN-9157-1](https://ubuntu.com/security/notices/USN-9157-1), [USN-9065-1](https://ubuntu.com/security/notices/USN-9065-1) and [USN-8996-1](https://ubuntu.com/security/notices/USN-8996-1), plus Perl and base-files package updates.
+- Preserve the values API, templates, database configuration, ports, probes, persistence and Java heap settings after comparing unchanged upstream Dockerfiles, startup scripts and OCI runtime configuration.
+- Align runtime image expectations and document the [ls156 compatibility review](docs/unifi-ls156-review.md). Update published installation examples to release 1.0.5.
 - Wait for newly created GitHub release drafts to become visible before uploading assets. Bound retries to 60 seconds, preserve the original tested archive, and reject API errors or already-published releases.
 - Add regressions for delayed and permanently missing drafts, API errors, and publication during draft lookup.
 

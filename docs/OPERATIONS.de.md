@@ -2,13 +2,13 @@
 
 Dieses Chart betreibt eine UniFi Network Application mit externer MongoDB. Die Datenbank einschließlich Benutzerverwaltung, Datensicherung und Updates wird separat bereitgestellt. Der dokumentierte Ausgangscontroller für den geplanten Umzug läuft auf **9.4.19**. Dessen Backup-Wiederherstellung und Geräteumzug stehen noch aus; eine frische Testinstallation ersetzt diese Prüfung nicht.
 
-## Upgrade auf Chart 1.0.5 / LinuxServer ls154
+## Upgrade auf Chart 1.0.6 / LinuxServer ls156
 
-Das vorbereitete Chart 1.0.5 aktualisiert das Image von `10.6.109-ls153` auf
-**10.6.109-ls154**. UniFi bleibt bei **10.6.109**. Die neuen Pakete enthalten
-Korrekturen für OpenJDK 25, PCRE2 und den Zertifikatsbestand. Image-Konfiguration,
-Startskripte, Datenbankanbindung, Ports und Chart-Values bleiben kompatibel.
-Details stehen im [Imagevergleich](unifi-ls154-review.md).
+Das vorbereitete Chart 1.0.6 aktualisiert das Image von `10.6.109-ls154` auf
+**10.6.109-ls156**. UniFi bleibt bei **10.6.109**. Die neuen Pakete enthalten
+Sicherheitskorrekturen für OpenJDK 25, glibc und APT sowie Updates für Perl und
+base-files. Image-Konfiguration, Startskripte, Datenbankanbindung, Ports und
+Chart-Values bleiben kompatibel. Details stehen im [Imagevergleich](unifi-ls156-review.md).
 
 Vor dem Upgrade MongoDB und `/config` sichern. Explizite `image.tag`- und
 `image.digest`-Werte gemeinsam aktualisieren oder beide entfernen, damit die neuen
@@ -23,9 +23,33 @@ helm upgrade unifi ./charts/unifi-network-application \
 ```
 
 Nach erfolgreicher Veröffentlichung kann der Chartpfad durch
-`codeopsms/unifi-network-application --version 1.0.5` ersetzt werden.
+`codeopsms/unifi-network-application --version 1.0.6` ersetzt werden.
 Die Release-Pipeline prüft dafür das neue Archiv im isolierten CI-Cluster.
-Die Berichte zu Chart 1.0.4 gelten ausschließlich für dessen ls153-Archiv.
+Die Berichte zu Chart 1.0.5 gelten ausschließlich für dessen ls154-Archiv.
+
+## Upgrade auf Chart 1.0.5 / LinuxServer ls154
+
+Chart 1.0.5 aktualisiert das Image von `10.6.109-ls153` auf **10.6.109-ls154**.
+UniFi bleibt bei **10.6.109**. Die neuen Pakete enthalten Korrekturen für OpenJDK 25,
+PCRE2 und den Zertifikatsbestand. Image-Konfiguration, Startskripte,
+Datenbankanbindung, Ports und Chart-Values bleiben kompatibel.
+Details stehen im [Imagevergleich](unifi-ls154-review.md).
+
+Vor dem Upgrade MongoDB und `/config` sichern. Explizite `image.tag`- und
+`image.digest`-Werte gemeinsam aktualisieren oder beide entfernen, damit die neuen
+Defaults greifen. Den veröffentlichten Chart mit den vollständigen eigenen
+Einstellungen installieren:
+
+```sh
+helm repo update
+helm upgrade unifi codeopsms/unifi-network-application --version 1.0.5 \
+  --namespace unifi --kube-context YOUR_CONTEXT \
+  --reset-values --values my-values.yaml --wait --timeout 20m
+```
+
+Alle 13 Laufzeitprüfungen einschließlich Bereinigung sind für das veröffentlichte
+1.0.5-Archiv bestanden. Die [Prüfberichte](https://github.com/CodeOpsMS/unifi-network-application-helm-chart/releases/tag/1.0.5)
+identifizieren dessen getesteten Commit und Paket-Digest.
 
 ## Upgrade auf Chart 1.0.4 / UniFi 10.6.109
 
@@ -235,7 +259,7 @@ Backups werden außerhalb des Anwendungsvolumes gespeichert, geschützt und rege
 
 ## Rotation von Datenbankzugangsdaten
 
-Das gepinnte LinuxServer-Startskript erzeugt `/config/data/system.properties` nur, wenn diese Datei noch nicht existiert. Die Verbindungswerte bleiben anschließend dort erhalten. Eine Secretänderung, ein Helm-Upgrade oder ein Podneustart allein aktualisiert bestehende URIs nicht. In der Datei enthalten `db.mongo.uri` und `statdb.mongo.uri` die Verbindungsdaten. [Startskript des Images](https://github.com/linuxserver/docker-unifi-network-application/blob/10.6.109-ls154/root/etc/s6-overlay/s6-rc.d/init-unifi-network-application-config/run)
+Das gepinnte LinuxServer-Startskript erzeugt `/config/data/system.properties` nur, wenn diese Datei noch nicht existiert. Die Verbindungswerte bleiben anschließend dort erhalten. Eine Secretänderung, ein Helm-Upgrade oder ein Podneustart allein aktualisiert bestehende URIs nicht. In der Datei enthalten `db.mongo.uri` und `statdb.mongo.uri` die Verbindungsdaten. [Startskript des Images](https://github.com/linuxserver/docker-unifi-network-application/blob/10.6.109-ls156/root/etc/s6-overlay/s6-rc.d/init-unifi-network-application-config/run)
 
 Für eine Rotation mit Rückkehrmöglichkeit:
 
@@ -286,4 +310,4 @@ Die separat aufrufbare Clusterintegration ist in [scripts/integration/suseai-smo
 
 Neue Chartversionen werden nach einem Merge nach `main` automatisch veröffentlicht. Die Pipeline prüft beide Helm-Versionen und führt die vollständige Clusterintegration in einem kurzlebigen kind-Cluster auf dem GitHub-Runner aus. Danach erstellt sie Tag, Release und Pakete für GHCR und GitHub Pages. Persönliche Rancher-Zugangsdaten sind dafür nicht erforderlich. Änderungen am gepackten Chart benötigen weiterhin eine neue Version in `Chart.yaml`; reine Dokumentationsänderungen erzeugen kein weiteres Release.
 
-Für lokale Prüfungen stehen `make bootstrap`, `make validate` und der bestehende SUSE-AI-Test weiterhin bereit. `python3 scripts/release-automation.py package` übernimmt das statisch geprüfte Archiv nach `build/release-input/`. Die Veröffentlichung verwendet ausschließlich das Archiv, für das statische und Laufzeitberichte zum gleichen sauberen Commit vorliegen. Die [Prüfberichte zu Release 1.0.4](https://github.com/CodeOpsMS/unifi-network-application-helm-chart/releases/tag/1.0.4) bleiben unverändert. Einzelheiten und Wiederholungen fehlgeschlagener Veröffentlichungen stehen in [CONTRIBUTING.md](../CONTRIBUTING.md#release-procedure).
+Für lokale Prüfungen stehen `make bootstrap`, `make validate` und der bestehende SUSE-AI-Test weiterhin bereit. `python3 scripts/release-automation.py package` übernimmt das statisch geprüfte Archiv nach `build/release-input/`. Die Veröffentlichung verwendet ausschließlich das Archiv, für das statische und Laufzeitberichte zum gleichen sauberen Commit vorliegen. Die [Prüfberichte zu Release 1.0.5](https://github.com/CodeOpsMS/unifi-network-application-helm-chart/releases/tag/1.0.5) bleiben unverändert. Einzelheiten und Wiederholungen fehlgeschlagener Veröffentlichungen stehen in [CONTRIBUTING.md](../CONTRIBUTING.md#release-procedure).
