@@ -21,7 +21,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.109
-    created: "2026-11-29T08:07:19.305430825Z"
+    created: "2026-11-29T08:10:14.376953109Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: 3951ae864286dab00d4fae8b8e26b7ecee1a75125a9784ae1f1a5ab0c3e4468e
@@ -62,7 +62,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.109
-    created: "2026-11-29T08:07:19.304402891Z"
+    created: "2026-11-29T08:10:14.37564802Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: e3e68d097eebaf132f86e19a4c3178acc179b76cb9b0afc57ee395ef10086ea9
@@ -103,7 +103,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.109
-    created: "2026-11-29T08:07:19.303979409Z"
+    created: "2026-11-29T08:10:14.375137531Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: 888b73a2c88cee21e948726aaae0b8975098a5c0493a33038448c041ab327254
@@ -144,7 +144,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.106
-    created: "2026-11-29T08:07:19.303578591Z"
+    created: "2026-11-29T08:10:14.374577687Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: d617d152ecfd1080cc4547439acdf5d5029be4c1c23fe906a662ba87e98e48e5
@@ -185,7 +185,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.106
-    created: "2026-11-29T08:07:19.303158174Z"
+    created: "2026-11-29T08:10:14.374044042Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: 8237c1023a3f07bcbd29dd272bb12d2198209fd58092a693a1b989eb970e7633
@@ -224,7 +224,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.101
-    created: "2026-11-29T08:07:19.302653311Z"
+    created: "2026-11-29T08:10:14.373479765Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: cd11bd6f813c1324a41a8a37adc29531660523fc1fed6261674d195e2d14dcdb
@@ -261,7 +261,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.101
-    created: "2026-11-29T08:07:19.302178572Z"
+    created: "2026-11-29T08:10:14.372920953Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: c1fd8821d56930485095041e5ecec4ae16c3c7b0f9d8ca9d6b2d536b970bf5e4
@@ -282,4 +282,4 @@ entries:
     urls:
     - https://codeopsms.github.io/unifi-network-application-helm-chart/unifi-network-application-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-29T08:07:19.301549213Z"
+generated: "2026-11-29T08:10:14.372143142Z"
