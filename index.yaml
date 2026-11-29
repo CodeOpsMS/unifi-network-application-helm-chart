@@ -4,6 +4,47 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Update the LinuxServer image to 10.6.109-ls156 with a verified multi-platform digest; UniFi remains at 10.6.109.
+        - kind: security
+          description: Include OpenJDK 25, glibc and APT security updates documented in Ubuntu notices USN-9157-1, USN-9065-1 and USN-8996-1.
+        - kind: changed
+          description: Preserve the existing database, storage, port, probe and Java heap configuration after reviewing upstream compatibility.
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/images: |
+        - name: unifi-network-application
+          image: lscr.io/linuxserver/unifi-network-application:10.6.109-ls156@sha256:31d2bc6f7df15fd737d7995e3907bf24e106e8b55deae22ad7bdea183c9b2e8b
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: Chart source
+          url: https://github.com/CodeOpsMS/unifi-network-application-helm-chart
+        - name: Image documentation
+          url: https://docs.linuxserver.io/images/docker-unifi-network-application/
+    apiVersion: v2
+    appVersion: 10.6.109
+    created: "2026-11-29T08:07:19.305430825Z"
+    description: UniFi Network Application with an externally managed MongoDB and
+      persistent configuration.
+    digest: 3951ae864286dab00d4fae8b8e26b7ecee1a75125a9784ae1f1a5ab0c3e4468e
+    home: https://github.com/CodeOpsMS/unifi-network-application-helm-chart
+    keywords:
+    - unifi
+    - ubiquiti
+    - network
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: CodeOpsMS
+      url: https://github.com/CodeOpsMS
+    name: unifi-network-application
+    sources:
+    - https://github.com/CodeOpsMS/unifi-network-application-helm-chart
+    - https://github.com/linuxserver/docker-unifi-network-application
+    type: application
+    urls:
+    - https://codeopsms.github.io/unifi-network-application-helm-chart/unifi-network-application-1.0.6.tgz
+    version: 1.0.6
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           description: Update the LinuxServer image to 10.6.109-ls154 with a verified multi-platform digest; UniFi remains at 10.6.109.
         - kind: security
           description: Include OpenJDK 25, PCRE2 and CA certificate updates documented in Ubuntu notices USN-9004-1, USN-8974-1 and USN-9001-1.
@@ -21,7 +62,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.109
-    created: "2026-11-17T14:17:43.618460329Z"
+    created: "2026-11-29T08:07:19.304402891Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: e3e68d097eebaf132f86e19a4c3178acc179b76cb9b0afc57ee395ef10086ea9
@@ -62,7 +103,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.109
-    created: "2026-11-17T14:17:43.617890516Z"
+    created: "2026-11-29T08:07:19.303979409Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: 888b73a2c88cee21e948726aaae0b8975098a5c0493a33038448c041ab327254
@@ -103,7 +144,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.106
-    created: "2026-11-17T14:17:43.617353511Z"
+    created: "2026-11-29T08:07:19.303578591Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: d617d152ecfd1080cc4547439acdf5d5029be4c1c23fe906a662ba87e98e48e5
@@ -144,7 +185,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.106
-    created: "2026-11-17T14:17:43.616777219Z"
+    created: "2026-11-29T08:07:19.303158174Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: 8237c1023a3f07bcbd29dd272bb12d2198209fd58092a693a1b989eb970e7633
@@ -183,7 +224,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.101
-    created: "2026-11-17T14:17:43.61598757Z"
+    created: "2026-11-29T08:07:19.302653311Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: cd11bd6f813c1324a41a8a37adc29531660523fc1fed6261674d195e2d14dcdb
@@ -220,7 +261,7 @@ entries:
           url: https://docs.linuxserver.io/images/docker-unifi-network-application/
     apiVersion: v2
     appVersion: 10.6.101
-    created: "2026-11-17T14:17:43.614838115Z"
+    created: "2026-11-29T08:07:19.302178572Z"
     description: UniFi Network Application with an externally managed MongoDB and
       persistent configuration.
     digest: c1fd8821d56930485095041e5ecec4ae16c3c7b0f9d8ca9d6b2d536b970bf5e4
@@ -241,4 +282,4 @@ entries:
     urls:
     - https://codeopsms.github.io/unifi-network-application-helm-chart/unifi-network-application-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-17T14:17:43.614104782Z"
+generated: "2026-11-29T08:07:19.301549213Z"
